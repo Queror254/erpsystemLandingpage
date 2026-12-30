@@ -308,30 +308,5 @@ $(document).ready(function () {
     });
 })(jQuery);
 
-// show signup
-$('.choose-plan-btn').on('click', function () {
 
-    $('#signup-modal').modal('show');
 
-    var route = $('#get-business-categories').val();
-    var plan_id = $(this).data('plan_id');
-    var plan_name = $(this).data('plan_name');
-
-    $('#subscription_name').text(plan_name)
-    $('#plan_id').val(plan_id)
-
-    $.ajax({
-        url: route,
-        method: 'GET',
-        success: function (data) {
-            var category_select = $('#business_category');
-            category_select.empty();
-
-            category_select.append(`<option value="">Select Business Category</option>`);
-            $.each(data, function (index, category) {
-                category_select.append(`<option value="${category.id}">${category.name}</option>`);
-            });
-        },
-    });
-
-});
